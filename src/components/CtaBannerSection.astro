@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import ctaOfficeBg from '../assets/images/cta-office-bg.jpg';
+import WhatsappButton from './WhatsappButton.astro';
+---
+
+<section class="relative overflow-hidden bg-brand-dark [content-visibility:auto] [contain-intrinsic-size:auto_380px]">
+  <Image
+    src={ctaOfficeBg}
+    alt=""
+    aria-hidden="true"
+    width={1440}
+    quality={70}
+    loading="lazy"
+    decoding="async"
+    class="absolute inset-0 h-full w-full object-cover object-center"
+  />
+  <div class="absolute inset-0 bg-[#03301f]/80" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-[1140px] px-5 py-20 sm:py-24 md:py-28">
+    <div class="max-w-xl">
+      <h2 class="font-heading text-3xl leading-tight font-medium tracking-tight text-white sm:text-4xl md:text-[44px]">
+        Recuperando movimentos.<br />
+        Restaurando vidas.
+      </h2>
+
+      <div class="mt-7">
+        <WhatsappButton label="Agende seu atendimento" size="md" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../data/site';
+
+const targetTel = SITE.phoneHref;
+---
+
+<Layout
+  title={`Obrigado – Telefone – ${SITE.name}`}
+  description="Você está sendo redirecionado para o atendimento telefônico."
+  canonicalPath="/obrigado-telefone/"
+  noindex={true}
+  deferGtm={false}
+>
+  <main id="conteudo" class="flex min-h-screen items-center justify-center bg-brand-mint px-5 py-16">
+    <div class="w-full max-w-md rounded-2xl border border-brand-border bg-white p-8 text-center shadow-sm">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-mint text-brand-emerald">
+        <svg class="telefone h-8 w-8" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            class="telefone"
+            d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"
+          />
+        </svg>
+      </div>
+
+      <h1 class="mt-5 font-heading text-2xl font-bold text-brand-dark">
+        Você será redirecionado(a) para a ligação...
+      </h1>
+
+      <p class="mt-3 text-sm text-brand-body">
+        Aguarde <strong id="redirect-tel-seconds" class="font-bold text-brand-dark">2</strong> segundos ou clique no botão abaixo para ligar para {SITE.whatsappDisplay}.
+      </p>
+
+      <div class="mt-6">
+        <a
+          href={targetTel}
+          class="capturar-telefone telefone inline-flex w-full items-center justify-center gap-2.5 rounded-md bg-brand-emerald px-6 py-3.5 font-ui text-base font-medium text-white shadow-sm transition-colors hover:bg-brand-dark"
+        >
+          <svg class="telefone h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              class="telefone"
+              d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"
+            />
+          </svg>
+          <span class="telefone">Ligar para {SITE.whatsappDisplay}</span>
+        </a>
+      </div>
+
+      <p class="mt-5">
+        <a href="/" class="text-xs font-medium text-brand-emerald hover:underline">
+          Voltar para o início
+        </a>
+      </p>
+    </div>
+  </main>
+
+  <script is:inline define:vars={{ targetTel }}>
+    (function () {
+      var remaining = 2;
+      var counter = document.getElementById('redirect-tel-seconds');
+      var interval = setInterval(function () {
+        remaining--;
+        if (counter && remaining >= 0) counter.textContent = String(remaining);
+        if (remaining <= 0) {
+          clearInterval(interval);
+          window.location.href = targetTel;
+        }
+      }, 1000);
+    })();
+  </script>
+</Layout>

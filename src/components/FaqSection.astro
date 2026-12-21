@@ -1,0 +1,45 @@
+---
+import { FAQ_ITEMS } from '../data/site';
+---
+
+<section
+  id="perguntas-frequentes"
+  class="scroll-mt-24 bg-white py-16 md:py-20 [content-visibility:auto] [contain-intrinsic-size:auto_560px]"
+>
+  <div class="mx-auto max-w-[1000px] px-5">
+    <div class="text-center">
+      <p class="text-xs font-semibold tracking-widest text-brand-emerald uppercase">
+        FAQ
+      </p>
+      <h2 class="mt-1 font-heading text-3xl font-medium tracking-tight text-brand-dark sm:text-4xl">
+        Perguntas Frequentes
+      </h2>
+    </div>
+
+    <div class="mt-10 divide-y divide-brand-border rounded-lg border border-brand-border bg-white">
+      {FAQ_ITEMS.map((item, idx) => (
+        <details class="faq-item group" open={idx === 0}>
+          <summary class="flex cursor-pointer list-none items-center gap-3.5 px-6 py-4 text-left text-sm font-semibold text-brand-dark transition-colors hover:bg-brand-mint/50 sm:text-base">
+            <span class="flex h-5 w-5 shrink-0 items-center justify-center text-brand-emerald" aria-hidden="true">
+              <svg class="faq-icon-plus h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  fill-rule="evenodd"
+                  d="M10 4a1 1 0 011 1v4h4a1 1 0 110 2h-4v4a1 1 0 11-2 0v-4H5a1 1 0 110-2h4V5a1 1 0 011-1z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+              <svg class="faq-icon-minus h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M4 10a1 1 0 011-1h10a1 1 0 110 2H5a1 1 0 01-1-1z" clip-rule="evenodd" />
+              </svg>
+            </span>
+            <span>{item.question}</span>
+          </summary>
+
+          <div class="px-6 pt-1 pb-5 text-sm leading-relaxed text-brand-body sm:pl-14 sm:text-[15px]">
+            {item.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

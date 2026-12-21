@@ -1,0 +1,322 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { SITE } from '../data/site';
+import { getHeroBgVariants } from '../utils/heroImages';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  deferGtm?: boolean;
+  preloadHero?: boolean;
+}
+
+const {
+  title = SITE.defaultTitle,
+  description = SITE.defaultDescription,
+  canonicalPath,
+  noindex = false,
+  deferGtm = true,
+  preloadHero = false,
+} = Astro.props;
+
+const pathname = canonicalPath ?? Astro.url.pathname;
+const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
+const canonicalUrl = new URL(normalizedPath, SITE.url).href;
+const heroBg = preloadHero ? await getHeroBgVariants() : null;
+
+const gtmId = SITE.gtmId;
+const gtagId = SITE.gtagId;
+
+const schemaJson = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Physician',
+  name: SITE.name,
+  description: SITE.defaultDescription,
+  url: SITE.url,
+  telephone: '+55-31-9131-8588',
+  medicalSpecialty: 'Neurosurgery',
+  sameAs: [SITE.instagramUrl],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Av. Contorno, 4747 - 17º andar, sala 1702 - Serra',
+    addressLocality: 'Belo Horizonte',
+    addressRegion: 'MG',
+    postalCode: '30110-921',
+    addressCountry: 'BR',
+  },
+});
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    )}
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+
+    {heroBg && (
+      <>
+        <link
+          rel="preload"
+          as="image"
+          href={heroBg.mobile}
+          type="image/webp"
+          media="(max-width: 767px)"
+          fetchpriority="high"
+        />
+        <link
+          rel="preload"
+          as="image"
+          href={heroBg.desktop}
+          type="image/webp"
+          media="(min-width: 768px)"
+          fetchpriority="high"
+        />
+      </>
+    )}
+
+    <script type="application/ld+json" set:html={schemaJson} />
+
+    <script is:inline define:vars={{ gtmId, gtagId, deferGtm }}>
+      (function () {
+        if (window.__rfTrackingInit) return;
+        window.__rfTrackingInit = true;
+
+        var loaded = false;
+        function loadTracking() {
+          if (loaded) return;
+          loaded = true;
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+
+          var firstScript = document.getElementsByTagName('script')[0];
+          var gtmScript = document.createElement('script');
+          gtmScript.async = true;
+          gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
+          if (firstScript && firstScript.parentNode) {
+            firstScript.parentNode.insertBefore(gtmScript, firstScript);
+          } else {
+            document.head.appendChild(gtmScript);
+          }
+
+          if (gtagId) {
+            window.gtag = function () {
+              window.dataLayer.push(arguments);
+            };
+            window.gtag('js', new Date());
+            window.gtag('config', gtagId);
+            var gtScript = document.createElement('script');
+            gtScript.async = true;
+            gtScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + gtagId;
+            document.head.appendChild(gtScript);
+          }
+        }
+
+        if (!deferGtm) {
+          loadTracking();
+          return;
+        }
+
+        var events = ['mousemove', 'pointerdown', 'keydown', 'scroll', 'touchstart', 'click'];
+        function onFirstInteraction() {
+          loadTracking();
+          for (var i = 0; i < events.length; i++) {
+            window.removeEventListener(events[i], onFirstInteraction);
+          }
+        }
+        for (var j = 0; j < events.length; j++) {
+          window.addEventListener(events[j], onFirstInteraction, { passive: true });
+        }
+        if ('requestIdleCallback' in window) {
+          window.requestIdleCallback(function () {
+            setTimeout(loadTracking, 3000);
+          });
+        } else {
+          setTimeout(loadTracking, 3000);
+        }
+      })();
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body class="bg-white text-brand-body antialiased">
+    <noscript>
+      <iframe
+        src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
+
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-brand-dark focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Ir para o conteúdo
+    </a>
+
+    <slot />
+
+    <script is:inline>
+      (function () {
+        function syncTrackingClasses() {
+          var rules = [
+            {
+              selector:
+                '.capturar-whatsapp, a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href^="/obrigado-whatsapp"]',
+              cls: 'whatsapp',
+            },
+            {
+              selector: '.capturar-telefone, a[href^="tel:"], a[href^="/obrigado-telefone"]',
+              cls: 'telefone',
+            },
+          ];
+
+          for (var r = 0; r < rules.length; r++) {
+            var rule = rules[r];
+            var nodes = document.querySelectorAll(rule.selector);
+            for (var i = 0; i < nodes.length; i++) {
+              var el = nodes[i];
+              if (el.classList) el.classList.add(rule.cls);
+              var children = el.querySelectorAll('*');
+              for (var c = 0; c < children.length; c++) {
+                var child = children[c];
+                if (child.classList) child.classList.add(rule.cls);
+              }
+            }
+          }
+        }
+
+        function activateFacade(box) {
+          var id = box.getAttribute('data-video-id');
+          var title = box.getAttribute('data-video-title') || 'Vídeo explicativo';
+          if (!id) return;
+          var iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+          iframe.title = title;
+          iframe.allow =
+            'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          iframe.className = 'w-full h-full border-0';
+          box.innerHTML = '';
+          box.appendChild(iframe);
+        }
+
+        function initYouTubeFacades() {
+          var facades = document.querySelectorAll('.yt-facade[data-video-id]');
+          for (var i = 0; i < facades.length; i++) {
+            var box = facades[i];
+            if (box.dataset.ytBound === '1') continue;
+            box.dataset.ytBound = '1';
+            box.addEventListener('click', function () {
+              activateFacade(this);
+            });
+            box.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                activateFacade(this);
+              }
+            });
+          }
+        }
+
+        function initLazyMaps() {
+          var containers = document.querySelectorAll('.js-lazy-map[data-map-src]');
+          if (!containers.length) return;
+
+          function mountMap(el) {
+            if (el.dataset.mapLoaded === '1') return;
+            el.dataset.mapLoaded = '1';
+            var iframe = document.createElement('iframe');
+            iframe.src = el.getAttribute('data-map-src') || '';
+            iframe.title = el.getAttribute('data-map-title') || 'Mapa do consultório';
+            iframe.loading = 'lazy';
+            iframe.referrerPolicy = 'no-referrer-when-downgrade';
+            iframe.className = 'h-[300px] w-full border-0';
+            el.innerHTML = '';
+            el.appendChild(iframe);
+          }
+
+          if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(
+              function (entries) {
+                for (var i = 0; i < entries.length; i++) {
+                  if (entries[i].isIntersecting) {
+                    mountMap(entries[i].target);
+                    observer.unobserve(entries[i].target);
+                  }
+                }
+              },
+              { rootMargin: '350px 0px' }
+            );
+            for (var j = 0; j < containers.length; j++) {
+              observer.observe(containers[j]);
+            }
+          } else {
+            for (var k = 0; k < containers.length; k++) {
+              mountMap(containers[k]);
+            }
+          }
+        }
+
+        function initMobileMenu() {
+          var btn = document.getElementById('mobile-menu-toggle');
+          var drawer = document.getElementById('mobile-nav-drawer');
+          if (!btn || !drawer || btn.dataset.menuBound === '1') return;
+          btn.dataset.menuBound = '1';
+
+          btn.addEventListener('click', function () {
+            var isOpen = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+            drawer.classList.toggle('hidden', isOpen);
+          });
+
+          var links = drawer.querySelectorAll('a');
+          for (var i = 0; i < links.length; i++) {
+            links[i].addEventListener('click', function () {
+              btn.setAttribute('aria-expanded', 'false');
+              drawer.classList.add('hidden');
+            });
+          }
+        }
+
+        function onPageReady() {
+          syncTrackingClasses();
+          initYouTubeFacades();
+          initLazyMaps();
+          initMobileMenu();
+        }
+
+        document.addEventListener('astro:page-load', onPageReady);
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', onPageReady);
+        } else {
+          onPageReady();
+        }
+      })();
+    </script>
+  </body>
+</html>

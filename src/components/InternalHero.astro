@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import drRicardoImg from '../assets/images/dr-ricardo-felipe.jpg';
+import { SITE } from '../data/site';
+import { getHeroBgVariants } from '../utils/heroImages';
+import WhatsappButton from './WhatsappButton.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const heroBg = await getHeroBgVariants();
+---
+
+<section class="relative overflow-hidden bg-[#2b3b36]">
+  <picture>
+    <source media="(max-width: 767px)" srcset={heroBg.mobile} type="image/webp" />
+    <img
+      src={heroBg.desktop}
+      width={heroBg.width}
+      height={heroBg.height}
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover object-center"
+    />
+  </picture>
+
+  <div class="absolute inset-0 bg-[#263631]/75" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-[900px] px-5 py-14 text-center sm:py-16 md:py-20">
+    <div class="mx-auto mb-5 h-32 w-32 overflow-hidden rounded-full border-2 border-white/25 shadow-lg sm:h-40 sm:w-40">
+      <Image
+        src={drRicardoImg}
+        alt={SITE.name}
+        width={220}
+        height={220}
+        quality={80}
+        fetchpriority="low"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+    </div>
+
+    <p class="text-base font-medium text-white sm:text-lg">
+      {SITE.internalHeroSubtitle}
+    </p>
+    <p class="mt-1.5 text-xs font-medium tracking-wider text-white/95 uppercase sm:text-sm">
+      {SITE.name}
+    </p>
+    <p class="text-xs font-normal tracking-wide text-white/90 uppercase">
+      {SITE.crmDash}
+    </p>
+
+    <h1 class="mt-4 font-display text-2xl font-extrabold tracking-tight text-white uppercase sm:text-4xl md:text-[42px]">
+      {title}
+    </h1>
+
+    <div class="mt-6">
+      <WhatsappButton label="Agende seu atendimento" size="md" />
+    </div>
+  </div>
+</section>

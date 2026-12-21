@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import LocationSection from '../../components/LocationSection.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsapp from '../../components/FloatingWhatsapp.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('blog')).filter(
+    (entry) => !entry.data.hidden && !entry.data.draft
+  );
+
+  const map = new Map<string, typeof posts>();
+  for (const post of posts) {
+    const cats = post.data.categories?.length ? post.data.categories : ['uncategorized'];
+    for (const cat of cats) {
+      const slug = cat
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+      if (!map.has(slug)) map.set(slug, []);
+      map.get(slug)!.push(post);
+    }
+  }
+
+  return Array.from(map.entries()).map(([slug, items]) => ({
+    params: { slug },
+    props: {
+      categorySlug: slug,
+      posts: items.sort((a, b) => {
+        const da = a.data.date ? a.data.date.getTime() : 0;
+        const db = b.data.date ? b.data.date.getTime() : 0;
+        return db - da;
+      }),
+    },
+  }));
+}
+
+const { categorySlug, posts } = Astro.props;
+const displayName = categorySlug === 'uncategorized' ? 'Artigos' : categorySlug.replace(/-/g, ' ');
+---
+
+<Layout
+  title={`${displayName} – Blog – ${SITE.name}`}
+  description={`Artigos da categoria ${displayName} por ${SITE.name}.`}
+  canonicalPath={`/category/${categorySlug}/`}
+>
+  <Header />
+
+  <main id="conteudo">
+    <section class="bg-brand-mint py-16 md:py-20">
+      <div class="mx-auto max-w-[1140px] px-5">
+        <div class="text-center">
+          <p class="text-xs font-semibold tracking-widest text-brand-emerald uppercase">
+            Categoria
+          </p>
+          <h1 class="mt-1 font-heading text-4xl font-normal tracking-tight text-brand-dark capitalize sm:text-5xl">
+            {displayName}
+          </h1>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <article class="flex flex-col overflow-hidden rounded-xl bg-transparent">
+              {post.data.img && (
+                <a href={`/${post.id}/`} class="block overflow-hidden rounded-xl">
+                  <Image
+                    src={post.data.img}
+                    alt={post.data.title}
+                    width={480}
+                    height={320}
+                    quality={80}
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[16/10] w-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                  />
+                </a>
+              )}
+              <div class="flex flex-1 flex-col pt-4">
+                <h2 class="font-heading text-lg font-bold text-brand-dark">
+                  <a href={`/${post.id}/`} class="hover:text-brand-emerald">
+                    {post.data.title}
+                  </a>
+                </h2>
+                {post.data.excerpt && (
+                  <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-brand-body">
+                    {post.data.excerpt}
+                  </p>
+                )}
+                <div class="mt-auto pt-4">
+                  <a
+                    href={`/${post.id}/`}
+                    class="inline-block py-1.5 text-sm font-semibold text-brand-emerald transition-colors hover:text-brand-dark"
+                  >
+                    Leia mais »
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <LocationSection />
+  </main>
+
+  <Footer />
+  <FloatingWhatsapp />
+</Layout>

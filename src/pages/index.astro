@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import HomeHero from '../components/HomeHero.astro';
+import CurriculoSection from '../components/CurriculoSection.astro';
+import ConditionsGrid from '../components/ConditionsGrid.astro';
+import TreatmentsGrid from '../components/TreatmentsGrid.astro';
+import CtaBannerSection from '../components/CtaBannerSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import LocationSection from '../components/LocationSection.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsapp from '../components/FloatingWhatsapp.astro';
+import { SITE } from '../data/site';
+---
+
+<Layout
+  title={SITE.defaultTitle}
+  description={SITE.defaultDescription}
+  canonicalPath="/"
+  preloadHero={true}
+>
+  <Header />
+
+  <main id="conteudo">
+    <HomeHero />
+    <CurriculoSection />
+    <ConditionsGrid />
+    <TreatmentsGrid />
+    <CtaBannerSection />
+    <FaqSection />
+    <LocationSection />
+  </main>
+
+  <Footer />
+  <FloatingWhatsapp />
+</Layout>

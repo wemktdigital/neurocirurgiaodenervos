@@ -1,0 +1,14 @@
+---
+import { SITE } from '../data/site';
+import WhatsappIcon from './WhatsappIcon.astro';
+---
+
+<a
+  href={SITE.whatsappUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Agendar consulta pelo WhatsApp"
+  class="capturar-whatsapp whatsapp fixed right-5 bottom-5 z-50 flex h-14 w-14 items-center justify-center rounded-full border border-brand-border bg-white text-[#128c4a] shadow-lg transition-transform duration-200 hover:scale-105 active:scale-95"
+>
+  <WhatsappIcon class="h-8 w-8" />
+</a>

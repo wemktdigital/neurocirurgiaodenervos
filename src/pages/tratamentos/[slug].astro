@@ -1,0 +1,81 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import InternalHero from '../../components/InternalHero.astro';
+import YouTubeFacade from '../../components/YouTubeFacade.astro';
+import ContentBlocks from '../../components/ContentBlocks.astro';
+import WhatsappButton from '../../components/WhatsappButton.astro';
+import CurriculoSection from '../../components/CurriculoSection.astro';
+import CtaBannerSection from '../../components/CtaBannerSection.astro';
+import LocationSection from '../../components/LocationSection.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsapp from '../../components/FloatingWhatsapp.astro';
+import { TRATAMENTOS } from '../../data/tratamentos';
+import { SITE } from '../../data/site';
+import type { ClinicalEntry } from '../../types/content';
+
+export function getStaticPaths() {
+  return TRATAMENTOS.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: ClinicalEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<Layout
+  title={`${entry.title} – ${SITE.name}`}
+  description={entry.seoDescription}
+  canonicalPath={`/tratamentos/${entry.slug}/`}
+  preloadHero={true}
+>
+  <Header />
+
+  <main id="conteudo">
+    <InternalHero title={entry.title} />
+
+    {entry.videos.length > 0 && (
+      <section class="bg-white pt-12 pb-4 sm:pt-16">
+        <div
+          class:list={[
+            'mx-auto px-5',
+            entry.videos.length > 1 ? 'grid max-w-[1060px] grid-cols-1 gap-6 md:grid-cols-2' : 'max-w-[780px]',
+          ]}
+        >
+          {entry.videos.map((video) => (
+            <YouTubeFacade videoId={video.id} title={video.title} />
+          ))}
+        </div>
+      </section>
+    )}
+
+    <article class="bg-white py-12 sm:py-16">
+      <div class="mx-auto max-w-[960px] px-5">
+        <div class="mb-10 text-center">
+          <p class="text-sm font-semibold text-brand-emerald">Saiba mais sobre</p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold tracking-tight text-brand-dark uppercase sm:text-4xl">
+            {entry.title}
+          </h2>
+        </div>
+
+        <ContentBlocks blocks={entry.blocks} />
+
+        <div class="mt-12 text-center">
+          <WhatsappButton label="Agende seu atendimento" size="md" />
+        </div>
+      </div>
+    </article>
+
+    <CurriculoSection />
+    <CtaBannerSection />
+    <LocationSection />
+  </main>
+
+  <Footer />
+  <FloatingWhatsapp />
+</Layout>

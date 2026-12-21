@@ -1,0 +1,61 @@
+---
+import { SITE } from '../data/site';
+import { getHeroBgVariants } from '../utils/heroImages';
+import WhatsappButton from './WhatsappButton.astro';
+
+const heroBg = await getHeroBgVariants();
+---
+
+<section class="relative overflow-hidden bg-[#2b3b36]">
+  <picture>
+    <source media="(max-width: 767px)" srcset={heroBg.mobile} type="image/webp" />
+    <img
+      src={heroBg.desktop}
+      width={heroBg.width}
+      height={heroBg.height}
+      alt=""
+      aria-hidden="true"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover object-center"
+    />
+  </picture>
+
+  <div class="absolute inset-0 bg-gradient-to-r from-[#263631]/85 via-[#2e403a]/70 to-[#263631]/65" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-[1140px] px-5 py-14 sm:py-20 md:py-28 lg:py-32">
+    <div class="max-w-2xl">
+      <h1 class="font-display text-[24px] leading-[1.16] font-extrabold tracking-tight text-white uppercase sm:text-4xl md:text-[42px]">
+        {SITE.heroHeadline}
+      </h1>
+
+      <ul class="mt-5 space-y-1.5 text-white">
+        <li class="flex items-center gap-2.5 text-lg font-medium sm:text-xl">
+          <svg class="h-4 w-4 shrink-0 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.415 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.415 0z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span>{SITE.name}</span>
+        </li>
+        <li class="flex items-center gap-2.5 text-sm font-normal text-white/95 sm:text-base">
+          <svg class="h-4 w-4 shrink-0 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M16.704 5.29a1 1 0 010 1.42l-7.5 7.5a1 1 0 01-1.415 0l-3.5-3.5a1 1 0 111.414-1.42l2.793 2.794 6.793-6.794a1 1 0 011.415 0z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          <span>{SITE.crm}</span>
+        </li>
+      </ul>
+
+      <div class="mt-8">
+        <WhatsappButton label="Agende sua consulta" size="md" />
+      </div>
+    </div>
+  </div>
+</section>

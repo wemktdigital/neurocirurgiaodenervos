@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import logoWhite from '../assets/images/logo-white.png';
+import { NAV_LINKS, SITE } from '../data/site';
+import WhatsappIcon from './WhatsappIcon.astro';
+---
+
+<footer class="bg-brand-forest text-white [content-visibility:auto] [contain-intrinsic-size:auto_520px]">
+  <div class="mx-auto max-w-[1140px] px-5 pt-14 pb-10">
+    <!-- Top social / action icons row -->
+    <div class="grid grid-cols-1 gap-8 border-b border-white/15 pb-12 sm:grid-cols-3">
+      <a
+        href={SITE.instagramUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex flex-col items-center gap-3 text-center transition-opacity hover:opacity-90"
+      >
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-forest shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <svg class="h-5 w-5" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true">
+            <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z" />
+          </svg>
+        </span>
+        <span class="text-sm font-medium text-white">Instagram</span>
+      </a>
+
+      <a
+        href={SITE.whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="capturar-whatsapp whatsapp group flex flex-col items-center gap-3 text-center transition-opacity hover:opacity-90"
+      >
+        <span class="whatsapp flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-forest shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <WhatsappIcon class="h-5 w-5" />
+        </span>
+        <span class="whatsapp text-sm font-medium text-white">WhatsApp</span>
+      </a>
+
+      <a
+        href={SITE.googleReviewsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group flex flex-col items-center gap-3 text-center transition-opacity hover:opacity-90"
+      >
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-forest shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <svg class="h-5 w-5" viewBox="0 0 488 512" fill="currentColor" aria-hidden="true">
+            <path d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" />
+          </svg>
+        </span>
+        <span class="text-sm font-medium text-white">Avaliações Google</span>
+      </a>
+    </div>
+
+    <!-- Middle info & menu columns -->
+    <div class="grid grid-cols-1 gap-10 py-10 md:grid-cols-2 md:items-start">
+      <div class="space-y-5">
+        <a
+          href={SITE.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="capturar-whatsapp whatsapp inline-flex items-center gap-2.5 text-sm font-medium text-white hover:text-brand-mint-strong"
+        >
+          <WhatsappIcon class="h-4 w-4 text-brand-mint-strong" />
+          <span class="whatsapp">{SITE.whatsappDisplay}</span>
+        </a>
+
+        <div>
+          <a href="/" aria-label={SITE.name} class="inline-block">
+            <Image
+              src={logoWhite}
+              alt={`${SITE.name} – ${SITE.specialty}`}
+              width={280}
+              densities={[1]}
+              quality={90}
+              loading="lazy"
+              decoding="async"
+              class="h-auto max-h-9 w-auto max-w-[260px] sm:max-h-10"
+            />
+          </a>
+        </div>
+
+        <p class="max-w-md text-xs leading-relaxed text-white/90">
+          {SITE.cfmNotice}
+        </p>
+
+        <ul class="space-y-1.5 text-xs text-white/90">
+          <li>
+            <a href="/politica-de-privacidade/" class="inline-block py-1 underline-offset-4 hover:text-white hover:underline">
+              Política de privacidade
+            </a>
+          </li>
+          <li>
+            <a href="/termos-de-uso/" class="inline-block py-1 underline-offset-4 hover:text-white hover:underline">
+              Termos de uso
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hidden md:block md:text-right">
+        <p class="mb-4 font-heading text-base font-semibold text-white">Menu</p>
+        <ul class="space-y-2.5 text-sm text-white/90">
+          {NAV_LINKS.map((item) => (
+            <li>
+              <a href={item.href} class="inline-block py-0.5 transition-colors hover:text-brand-mint-strong">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom copyright bar -->
+    <div class="border-t border-white/15 pt-7 text-center">
+      <p class="text-xs font-medium text-white/95">
+        {SITE.copyright}
+      </p>
+      <p class="mt-3 text-xs text-white/85">
+        <a
+          href="https://wemarketingmedico.com.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline-offset-4 hover:text-white hover:underline"
+        >
+          Marketing Médico
+        </a>
+        {' & '}
+        <a
+          href="https://wemarketingdigital.com.br/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline-offset-4 hover:text-white hover:underline"
+        >
+          Criação de Sites
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

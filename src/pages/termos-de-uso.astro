@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import LocationSection from '../components/LocationSection.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsapp from '../components/FloatingWhatsapp.astro';
+import { SITE, TERMOS_USO } from '../data/site';
+---
+
+<Layout
+  title={`${TERMOS_USO.title} – ${SITE.name}`}
+  description={`Termos de Uso do site de ${SITE.name}.`}
+  canonicalPath="/termos-de-uso/"
+>
+  <Header />
+
+  <main id="conteudo">
+    <article class="bg-white py-14 sm:py-20">
+      <div class="mx-auto max-w-[860px] px-5">
+        <h1 class="font-heading text-3xl font-bold tracking-tight text-brand-dark sm:text-4xl">
+          {TERMOS_USO.title}
+        </h1>
+        <p class="mt-6 text-base leading-relaxed text-brand-body">
+          {TERMOS_USO.intro}
+        </p>
+
+        <div class="mt-8 space-y-7">
+          {TERMOS_USO.sections.map((section) => (
+            <section>
+              <h2 class="font-heading text-xl font-semibold text-brand-dark">
+                {section.heading}
+              </h2>
+              <div class="mt-3 space-y-3 text-base leading-relaxed text-brand-body">
+                {section.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </article>
+
+    <LocationSection />
+  </main>
+
+  <Footer />
+  <FloatingWhatsapp />
+</Layout>

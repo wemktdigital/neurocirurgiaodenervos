@@ -1,5 +1,39 @@
 ---
-import html from "../not-found.html?raw";
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsappButton from '../components/WhatsappButton.astro';
+import { SITE } from '../data/site';
 ---
 
-<Fragment set:html={html} />
+<Layout
+  title={`Página não encontrada – ${SITE.name}`}
+  description="A página solicitada não foi encontrada."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <Header />
+
+  <main id="conteudo" class="flex min-h-[60vh] items-center justify-center bg-brand-mint px-5 py-20">
+    <div class="max-w-lg text-center">
+      <p class="text-sm font-semibold tracking-widest text-brand-emerald uppercase">Erro 404</p>
+      <h1 class="mt-2 font-heading text-3xl font-bold text-brand-dark sm:text-4xl">
+        Página não encontrada
+      </h1>
+      <p class="mt-4 text-base text-brand-body">
+        O endereço que você procurou não está disponível. Você pode retornar à página inicial ou entrar em contato diretamente pelo WhatsApp.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center rounded-md border border-brand-emerald bg-white px-6 py-3.5 font-ui text-sm font-semibold text-brand-emerald transition-colors hover:bg-brand-dark hover:text-white"
+        >
+          Voltar para a Home
+        </a>
+        <WhatsappButton label="Falar pelo WhatsApp" size="md" />
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

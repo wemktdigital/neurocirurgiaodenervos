@@ -1,0 +1,75 @@
+---
+import { SITE } from '../data/site';
+import WhatsappIcon from './WhatsappIcon.astro';
+---
+
+<section
+  id="atendimento"
+  class="scroll-mt-24 bg-white py-16 md:py-20 [content-visibility:auto] [contain-intrinsic-size:auto_620px]"
+>
+  <div class="mx-auto max-w-[780px] px-5">
+    <div class="text-center">
+      <p class="text-sm font-semibold text-brand-emerald">
+        Localização
+      </p>
+      <h2 class="mt-1 font-heading text-3xl font-medium tracking-tight text-brand-dark sm:text-4xl">
+        Onde atendemos
+      </h2>
+    </div>
+
+    <div class="mt-8 text-center">
+      <h3 class="font-heading text-lg font-bold tracking-tight text-brand-forest uppercase sm:text-xl">
+        {SITE.address.clinicTitle}
+      </h3>
+    </div>
+
+    <ul class="mx-auto mt-6 max-w-xl space-y-3 text-sm text-brand-body sm:text-[15px]">
+      <li>
+        <a
+          href={SITE.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="capturar-whatsapp whatsapp inline-flex items-center gap-3 font-medium text-brand-dark transition-colors hover:text-brand-emerald"
+        >
+          <WhatsappIcon class="h-4 w-4 text-brand-emerald" />
+          <span class="whatsapp">{SITE.whatsappDisplay}</span>
+        </a>
+      </li>
+      <li class="flex items-start gap-3">
+        <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-emerald" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <span>{SITE.address.street}</span>
+      </li>
+      <li class="flex items-start gap-3">
+        <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-emerald" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+            clip-rule="evenodd"
+          />
+        </svg>
+        <span>{SITE.address.hours}</span>
+      </li>
+    </ul>
+
+    <div
+      class="js-lazy-map mx-auto mt-7 flex h-[300px] max-w-xl items-center justify-center overflow-hidden rounded-lg border border-brand-border bg-brand-mint/60 shadow-sm"
+      data-map-src={SITE.address.mapEmbedUrl}
+      data-map-title={SITE.address.mapTitle}
+    >
+      <a
+        href={SITE.googleReviewsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-sm font-medium text-brand-dark shadow-sm ring-1 ring-brand-border hover:bg-brand-mint"
+      >
+        Ver localização no Google Maps
+      </a>
+    </div>
+  </div>
+</section>

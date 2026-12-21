@@ -1,0 +1,132 @@
+---
+import type { ContentBlock } from '../types/content';
+import WhatsappButton from './WhatsappButton.astro';
+
+interface Props {
+  blocks: ContentBlock[];
+}
+
+const { blocks } = Astro.props;
+
+// Avoid heading jumps (e.g. h2 -> h4 when no h3 exists in the entry)
+const hasLevel3 = blocks.some((b) => b.type === 'heading' && b.level === 3);
+---
+
+<div class="space-y-6 text-base leading-[1.85] text-brand-body">
+  {blocks.map((block) => {
+    if (block.type === 'heading') {
+      const effectiveLevel = block.level === 4 && !hasLevel3 ? 3 : block.level;
+      if (effectiveLevel === 2 || effectiveLevel === 3) {
+        return (
+          <h3 class="pt-3 font-heading text-xl font-bold tracking-tight text-brand-dark sm:text-2xl">
+            {block.text}
+          </h3>
+        );
+      }
+      return (
+        <h4 class="pt-2 font-heading text-lg font-bold tracking-tight text-brand-dark sm:text-xl">
+          {block.text}
+        </h4>
+      );
+    }
+
+    if (block.type === 'paragraph') {
+      return (
+        <p>
+          {block.segments.map((seg) => {
+            if (seg.href) {
+              const isExternal = seg.href.startsWith('http');
+              return (
+                <a
+                  href={seg.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  class="font-medium text-brand-emerald underline underline-offset-4 hover:text-brand-dark"
+                >
+                  {seg.bold ? <strong class="font-semibold text-brand-dark">{seg.text}</strong> : seg.text}
+                </a>
+              );
+            }
+            if (seg.bold && seg.italic) {
+              return (
+                <strong class="font-semibold text-brand-dark">
+                  <em>{seg.text}</em>
+                </strong>
+              );
+            }
+            if (seg.bold) {
+              return <strong class="font-semibold text-brand-dark">{seg.text}</strong>;
+            }
+            if (seg.italic) {
+              return <em>{seg.text}</em>;
+            }
+            return seg.text;
+          })}
+        </p>
+      );
+    }
+
+    if (block.type === 'list') {
+      const ListTag = block.ordered ? 'ol' : 'ul';
+      const listClass = block.ordered
+        ? 'list-decimal space-y-2.5 pl-6'
+        : 'list-disc space-y-2.5 pl-6';
+      return (
+        <ListTag class={listClass}>
+          {block.items.map((itemSegs) => (
+            <li>
+              {itemSegs.map((seg) => {
+                if (seg.href) {
+                  const isExternal = seg.href.startsWith('http');
+                  return (
+                    <a
+                      href={seg.href}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      class="font-medium text-brand-emerald underline underline-offset-4 hover:text-brand-dark"
+                    >
+                      {seg.text}
+                    </a>
+                  );
+                }
+                if (seg.bold) {
+                  return <strong class="font-semibold text-brand-dark">{seg.text}</strong>;
+                }
+                if (seg.italic) {
+                  return <em>{seg.text}</em>;
+                }
+                return seg.text;
+              })}
+            </li>
+          ))}
+        </ListTag>
+      );
+    }
+
+    if (block.type === 'image') {
+      return (
+        <figure class="my-6">
+          <img
+            src={block.src}
+            alt={block.alt}
+            width={block.width}
+            height={block.height}
+            loading="lazy"
+            decoding="async"
+            class="mx-auto max-w-full rounded-xl border border-brand-border/60 shadow-sm"
+          />
+        </figure>
+      );
+    }
+
+    if (block.type === 'cta') {
+      return (
+        <div class="pt-4 text-center">
+          <WhatsappButton label={block.label} href={block.href} size="md" />
+        </div>
+      );
+    }
+
+    return null;
+  })}
+</div>

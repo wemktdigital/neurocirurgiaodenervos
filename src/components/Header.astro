@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import logoDark from '../assets/images/logo-dark.png';
+import { NAV_LINKS, SITE } from '../data/site';
+import WhatsappButton from './WhatsappButton.astro';
+---
+
+<header class="sticky top-0 z-40 border-b border-brand-border/70 bg-white">
+  <div class="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:py-4">
+    <a href="/" class="flex min-w-0 shrink items-center" aria-label={SITE.name}>
+      <Image
+        src={logoDark}
+        alt={`${SITE.name} – ${SITE.specialty}`}
+        width={300}
+        densities={[1]}
+        quality={90}
+        fetchpriority="low"
+        decoding="async"
+        class="h-auto max-h-9 w-auto max-w-[230px] sm:max-h-10 sm:max-w-[270px]"
+      />
+    </a>
+
+    <nav aria-label="Menu principal" class="hidden lg:flex lg:items-center lg:gap-5 xl:gap-7">
+      {NAV_LINKS.map((item) => (
+        <a
+          href={item.href}
+          class="whitespace-nowrap font-ui text-sm font-medium text-brand-emerald transition-colors duration-200 hover:text-brand-dark"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden shrink-0 lg:block">
+      <WhatsappButton label="Agende sua consulta" size="sm" />
+    </div>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label="Abrir menu de navegação"
+      class="inline-flex shrink-0 items-center justify-center rounded-md p-2 text-brand-dark transition-colors hover:bg-brand-mint lg:hidden"
+    >
+      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="mobile-nav-drawer" class="hidden border-t border-brand-border bg-white px-5 py-4 lg:hidden">
+    <nav aria-label="Menu mobile" class="flex flex-col gap-2">
+      {NAV_LINKS.map((item) => (
+        <a
+          href={item.href}
+          class="rounded-md px-3 py-2.5 font-ui text-base font-medium text-brand-dark transition-colors hover:bg-brand-mint hover:text-brand-emerald"
+        >
+          {item.label}
+        </a>
+      ))}
+      <div class="pt-3">
+        <WhatsappButton label="Agende sua consulta" class="w-full" />
+      </div>
+    </nav>
+  </div>
+</header>

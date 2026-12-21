@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatsappButton from '../components/WhatsappButton.astro';
+import WhatsappIcon from '../components/WhatsappIcon.astro';
+import { SITE } from '../data/site';
+
+const targetUrl = SITE.whatsappUrl;
+---
+
+<Layout
+  title={`Obrigado – WhatsApp – ${SITE.name}`}
+  description="Você está sendo redirecionado para o atendimento via WhatsApp."
+  canonicalPath="/obrigado-whatsapp/"
+  noindex={true}
+  deferGtm={false}
+>
+  <main id="conteudo" class="flex min-h-screen items-center justify-center bg-brand-mint px-5 py-16">
+    <div class="w-full max-w-md rounded-2xl border border-brand-border bg-white p-8 text-center shadow-sm">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-brand-mint text-brand-green">
+        <WhatsappIcon class="h-9 w-9" />
+      </div>
+
+      <h1 class="mt-5 font-heading text-2xl font-bold text-brand-dark">
+        Você será redirecionado(a) para o WhatsApp...
+      </h1>
+
+      <p class="mt-3 text-sm text-brand-body">
+        Aguarde <strong id="redirect-seconds" class="font-bold text-brand-dark">2</strong> segundos ou clique no botão abaixo.
+      </p>
+
+      <div class="mt-6">
+        <WhatsappButton label="Abrir WhatsApp agora" href={targetUrl} size="md" class="w-full" />
+      </div>
+
+      <p class="mt-5">
+        <a href="/" class="text-xs font-medium text-brand-emerald hover:underline">
+          Voltar para o início
+        </a>
+      </p>
+    </div>
+  </main>
+
+  <script is:inline define:vars={{ targetUrl }}>
+    (function () {
+      var remaining = 2;
+      var counter = document.getElementById('redirect-seconds');
+      var interval = setInterval(function () {
+        remaining--;
+        if (counter && remaining >= 0) counter.textContent = String(remaining);
+        if (remaining <= 0) {
+          clearInterval(interval);
+          window.location.href = targetUrl;
+        }
+      }, 1000);
+    })();
+  </script>
+</Layout>
